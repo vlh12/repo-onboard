@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repo-onboard"
+version = "0.1.0"
+description = "Source-linked onboarding reports for public FastAPI repositories"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115,<1",
+  "python-dotenv>=1.0,<2",
+  "typing-extensions>=4.12,<5",
+  "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+test = ["httpx>=0.28,<1", "pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["repo_onboard*"]
+
+[tool.setuptools.package-data]
+repo_onboard = ["web/static/*", "examples/complaints/*.py", "examples/complaints/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

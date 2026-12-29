@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Onboard</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/diagram-viewport.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a href="/" class="wordmark">Repo<span>Onboard</span></a></header>
+  <main>
+    <section class="intro">
+      <h1>Find your way through a new codebase.</h1>
+      <p>Explore a Git repository with a local AI architecture diagram and source links. FastAPI projects also get endpoint walkthroughs.</p>
+      <form id="analyze-form">
+        <label for="repo-url">Git clone URL or local repository path</label>
+        <div class="input-row">
+          <input id="repo-url" type="text" inputmode="url" spellcheck="false" autocomplete="off" placeholder="https://git.example.org/team/project.git" maxlength="1000" required>
+          <button id="analyze-button" type="submit">Analyze repository</button>
+        </div>
+      </form>
+      <div class="actions">
+        <button id="demo-button" type="button" class="quiet">Explore the example</button>
+        <button id="refresh-button" type="button" class="quiet" hidden>Refresh report</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="report" aria-labelledby="repo-title" hidden>
+      <header class="report-header">
+        <div>
+          <h2 id="repo-title"></h2>
+          <p id="repo-description"></p>
+        </div>
+        <p id="snapshot"></p>
+      </header>
+      <details id="readme" hidden>
+        <summary>README excerpt</summary>
+        <div id="readme-text"></div>
+      </details>
+      <div id="report-warnings" class="notice" hidden></div>
+      <section id="architecture" class="architecture panel" aria-labelledby="architecture-title">
+        <div class="architecture-header">
+          <h3 id="architecture-title">System architecture</h3>
+          <button id="architecture-button" type="button">Generate with Ollama</button>
+        </div>
+        <p id="architecture-status" role="status" aria-live="polite"></p>
+        <div id="architecture-result" hidden>
+          <p id="architecture-overview"></p>
+          <div class="architecture-controls" role="group" aria-label="Diagram zoom">
+            <button id="diagram-zoom-out" type="button" class="quiet" aria-label="Zoom out">−</button>
+            <output id="diagram-zoom-level" aria-label="Zoom level">100%</output>
+            <button id="diagram-zoom-in" type="button" class="quiet" aria-label="Zoom in">+</button>
+            <button id="diagram-fit" type="button" class="quiet">Fit to view</button>
+          </div>
+          <p id="diagram-help">Drag the canvas to pan. Use Ctrl + scroll or pinch to zoom. Select a card to inspect it.</p>
+          <div class="architecture-workspace">
+            <div id="architecture-viewport" role="region" tabindex="0" aria-label="Architecture diagram" aria-describedby="diagram-help diagram-keyboard">
+              <p id="diagram-keyboard" class="visually-hidden">Use arrow keys to pan, plus and minus to zoom, and Home to fit.</p>
+              <div id="architecture-map">
+                <svg id="architecture-edges" aria-hidden="true"><defs>
+                  <marker id="architecture-arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+                    <path d="M0,0 L5,2.5 L0,5 Z" fill="context-stroke"></path>
+                  </marker>
+                </defs></svg>
+                <div id="architecture-columns"></div>
+              </div>
+            </div>
+            <section id="component-inspector" class="component-inspector" aria-labelledby="component-title">
+              <div>
+                <p id="component-layer"></p>
+                <h4 id="component-title" aria-live="polite"></h4>
+                <p id="component-summary"></p>
+              </div>
+              <div>
+                <h5>Source files</h5>
+                <ul id="component-files"></ul>
+              </div>
+              <div>
+                <h5>Connections</h5>
+                <ul id="component-connections"></ul>
+                <p id="component-no-connections" hidden>No connections shown for this component.</p>
+              </div>
+            </section>
+          </div>
+          <div id="architecture-flow">
+            <h4>How the parts connect</h4>
+            <ul id="architecture-connections"></ul>
+          </div>
+          <ul id="architecture-warnings" class="warnings" hidden></ul>
+        </div>
+      </section>
+      <div id="fastapi-workspace" class="workspace">
+        <section class="panel graph-panel" aria-labelledby="graph-title">
+          <h3 id="graph-title">Architecture map</h3>
+          <div id="graph">
+            <svg id="edges" aria-hidden="true"><defs>
+              <marker id="arrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+                <path d="M0,0 L5,2.5 L0,5 Z" fill="context-stroke"></path>
+              </marker>
+            </defs></svg>
+            <div id="columns"></div>
+          </div>
+          <details id="connection-details" hidden>
+            <summary>Component connections</summary>
+            <ul id="connections"></ul>
+          </details>
+        </section>
+        <section class="panel walkthrough-panel" aria-labelledby="walkthrough-title">
+          <h3 id="walkthrough-title">Request walkthrough</h3>
+          <div id="route-picker">
+            <label for="endpoint">Endpoint</label>
+            <select id="endpoint"></select>
+          </div>
+          <p id="trace-note"></p>
+          <ol id="steps"></ol>
+          <ul id="route-warnings" class="warnings" hidden></ul>
+        </section>
+      </div>
+      <section id="reading-section" class="panel reading" aria-labelledby="reading-title">
+        <h3 id="reading-title">Where to start reading</h3>
+        <ol id="reading-list"></ol>
+      </section>
+    </section>
+  </main>
+  <dialog id="source-dialog" aria-labelledby="source-title">
+    <header><h2 id="source-title"></h2><form method="dialog"><button class="quiet">Close</button></form></header>
+    <p id="source-note" hidden></p>
+    <pre id="source-text" tabindex="0"></pre>
+  </dialog>
+</body>
+</html>
